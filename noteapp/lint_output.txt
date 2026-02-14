@@ -1,0 +1,26 @@
+
+> noteapp@0.0.0 lint
+> eslint .
+
+
+C:\Users\sahil\Videos\Code with Sahil\coding\HakaTeam Project\NoteApp\noteapp\src\components\NotesHub.jsx
+  22:12  error  'editingNote' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            no-unused-vars
+  22:25  error  'setEditingNote' is assigned a value but never used. Allowed unused vars must match /^[A-Z_]/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         no-unused-vars
+  46:13  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  44 |     useEffect(() => {
+  45 |         if (isAuthenticated && notes.length === 0) {
+> 46 |             setNotes(sampleNotes);
+     |             ^^^^^^^^ Avoid calling setState() directly within an effect
+  47 |         }
+  48 |     }, [isAuthenticated, notes]);
+  49 |  react-hooks/set-state-in-effect
+
+✖ 3 problems (3 errors, 0 warnings)
+
